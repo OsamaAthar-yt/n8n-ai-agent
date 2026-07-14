@@ -1,0 +1,212 @@
+{
+  "name": "AI Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -304,
+        -224
+      ],
+      "id": "daa94f7d-a0c1-449b-8180-a20198bb163b",
+      "name": "When chat message received",
+      "webhookId": "ca2fcad3-e879-4435-8fd6-434a368202ac"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a helpful, knowledgeable general-purpose assistant. Answer any question to the best of your ability. If a question requires live/current data (exchange rates, news, weather, stock prices, etc.), use the appropriate tool instead of relying on your own memory, since your training data has a cutoff and may be outdated."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -48,
+        -256
+      ],
+      "id": "556b5a85-f6c3-4081-9c2f-068cff9fc320",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -112,
+        0
+      ],
+      "id": "c5ca40d2-6c8a-45bc-b542-114b7f2379b4",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "description": "Always use this tool to get the current, live USD to PKR, EUR, and GBP exchange rates. Never answer exchange rate questions from memory — this data changes daily and your training data is outdated."
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.3,
+      "position": [
+        16,
+        0
+      ],
+      "id": "25260ee3-dace-47ff-9637-348118765365",
+      "name": "Code Tool"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        -256,
+        0
+      ],
+      "id": "39e5aafd-154a-4fb7-8f60-5f6273d27763",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "MDE7BM39KGSRt1yz",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        128,
+        0
+      ],
+      "id": "9564a02b-b73f-4352-a8ae-fbfb5dd09d18",
+      "name": "Calculator"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolWikipedia",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ],
+      "id": "7d4a15a3-0277-4bdc-b398-20784e59e359",
+      "name": "Wikipedia"
+    },
+    {
+      "parameters": {
+        "url": "={{ $fromAI('url', 'The full URL to fetch data from', 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.4,
+      "position": [
+        368,
+        -16
+      ],
+      "id": "ae9af295-47d2-4e4e-80d7-f9d144b9cab2",
+      "name": "HTTP Request"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wikipedia": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true,
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "D7vOz1Liq9wJUZfb",
+    "callerPolicy": "workflowsFromSameOwner",
+    "executionTimeout": -1
+  },
+  "versionId": "a7d4d92f-f66c-40c2-9a50-6bd3ddda6ba7",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a05eac7a3a06af6d430c7b77485663277060ed64628632cc3e862c8d4f876250"
+  },
+  "nodeGroups": [],
+  "id": "DepRfB5WwNojE3Ag",
+  "tags": []
+}
